@@ -1,8 +1,8 @@
 """
 test_main.py
 
-Test suite for MindShield AI Recovery backend. Verifies routing, Pydantic constraints,
-CBT mock responders, and validation exception handlers.
+Test suite for MindShield AI Recovery backend. Verifies routing, Pydantic
+constraints, CBT mock responders, and validation exception handlers.
 """
 
 from fastapi.testclient import TestClient
@@ -72,9 +72,14 @@ def test_chat_coaching():
         "habit_type": "Sugar",
         "chat_history": [
             {"sender": "user", "text": "I really want to eat some chocolate."},
-            {"sender": "ai", "text": "Cravings are temporary waves. Let's redirect."}
+            {
+                "sender": "ai",
+                "text": "Cravings are temporary waves. Let's redirect."
+            }
         ],
-        "new_message": "It's so hard, I feel like I'm going to fail completely."
+        "new_message": (
+            "It's so hard, I feel like I'm going to fail completely."
+        )
     }
     response = client.post("/api/chat", json=payload)
     assert response.status_code == 200
@@ -215,7 +220,8 @@ def test_log_activity_invalid_craving():
 
 def test_urge_surf_invalid_craving():
     """
-    Verifies that craving intensity must be between 1 and 10 in urge surf requests.
+    Verifies that craving intensity must be between 1 and 10 in urge surf
+    requests.
     """
     payload = {
         "habit_type": "Sugar",

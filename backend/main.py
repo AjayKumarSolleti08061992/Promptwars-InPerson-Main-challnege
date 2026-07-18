@@ -2,8 +2,8 @@
 main.py
 
 FastAPI application entry point. Configures CORS middleware, registers schemas
-and exception handlers, exposes recovery coaching endpoints, and mounts the static
-frontend directory.
+and exception handlers, exposes recovery coaching endpoints, and mounts the
+static frontend directory.
 """
 
 from typing import Optional
@@ -27,7 +27,10 @@ from backend.services.gemini_service import GeminiService
 
 app = FastAPI(
     title="MindShield AI Recovery Companion API",
-    description="Cognitive Behavioral Therapy (CBT) coaching backend powered by Google Gemini.",
+    description=(
+        "Cognitive Behavioral Therapy (CBT) coaching backend "
+        "powered by Google Gemini."
+    ),
     version="1.0.0"
 )
 
@@ -44,7 +47,8 @@ app.add_middleware(
 @app.exception_handler(RequestValidationError)
 async def validation_exception_handler(request, exc: RequestValidationError):
     """
-    Exception handler to catch FastAPI validation errors and format them nicely.
+    Exception handler to catch FastAPI validation errors and format them
+    nicely.
     """
     errors = exc.errors()
     formatted_errors = [
@@ -53,7 +57,10 @@ async def validation_exception_handler(request, exc: RequestValidationError):
     ]
     return JSONResponse(
         status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-        content={"detail": "Input validation failed", "errors": formatted_errors}
+        content={
+            "detail": "Input validation failed",
+            "errors": formatted_errors
+        }
     )
 
 
@@ -68,10 +75,13 @@ def onboard(
     x_gemini_key: Optional[str] = Header(default=None, alias="X-Gemini-Key")
 ) -> OnboardingResponse:
     """
-    Creates habit breaking assessments and actionable micro-steps based on user profile.
+    Creates habit breaking assessments and actionable micro-steps based on
+    user profile.
     """
     try:
-        response_data = GeminiService.onboard_user(request, api_key=x_gemini_key)
+        response_data = GeminiService.onboard_user(
+            request, api_key=x_gemini_key
+        )
         return response_data
     except Exception as exc:
         raise HTTPException(
@@ -91,15 +101,21 @@ def chat(
     x_gemini_key: Optional[str] = Header(default=None, alias="X-Gemini-Key")
 ) -> ChatResponse:
     """
-    CBT dialogue endpoint evaluating cravings and thoughts for cognitive distortions.
+    CBT dialogue endpoint evaluating cravings and thoughts for cognitive
+    distortions.
     """
     try:
-        response_data = GeminiService.chat_coaching(request, api_key=x_gemini_key)
+        response_data = GeminiService.chat_coaching(
+            request, api_key=x_gemini_key
+        )
         return response_data
     except Exception as exc:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Error occurred during chat coaching interaction: {str(exc)}"
+            detail=(
+                "Error occurred during chat coaching interaction: "
+                f"{str(exc)}"
+            )
         )
 
 
@@ -116,11 +132,15 @@ def log_activity(
     x_gemini_key: Optional[str] = Header(default=None, alias="X-Gemini-Key")
 ) -> LogActivityResponse:
     """
-    Logs slips or successes, returns progress stats, and generates non-judgmental CBT feedback.
+    Logs slips or successes, returns progress stats, and generates
+    non-judgmental CBT feedback.
     """
     try:
         response_data = GeminiService.log_activity_nudge(
-            request, cost_per=cost_per, hours_per=hours_per, api_key=x_gemini_key
+            request,
+            cost_per=cost_per,
+            hours_per=hours_per,
+            api_key=x_gemini_key
         )
         return response_data
     except Exception as exc:
@@ -144,12 +164,17 @@ def urge_surf(
     Mindfulness grounding intervention for surfing cravings when urges spike.
     """
     try:
-        response_data = GeminiService.generate_urge_surfing(request, api_key=x_gemini_key)
+        response_data = GeminiService.generate_urge_surfing(
+            request, api_key=x_gemini_key
+        )
         return response_data
     except Exception as exc:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Error occurred while initiating urge surf guide: {str(exc)}"
+            detail=(
+                "Error occurred while initiating urge surf guide: "
+                f"{str(exc)}"
+            )
         )
 
 
