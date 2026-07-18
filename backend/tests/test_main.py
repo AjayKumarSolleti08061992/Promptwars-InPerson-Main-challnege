@@ -150,3 +150,77 @@ def test_urge_surfing():
     assert "grounding_technique" in data
     assert len(data["steps"]) > 0
     assert "calming_affirmation" in data
+
+
+def test_onboard_invalid_motivation_level():
+    """
+    Verifies that motivation level must be between 1 and 10.
+    """
+    payload = {
+        "habit_type": "Screen Time",
+        "frequency_per_week": 5,
+        "cost_per_occurrence": 0.0,
+        "hours_per_occurrence": 1.0,
+        "triggers": ["Boredom"],
+        "motivation_level": 0,  # Invalid: below 1
+        "recovery_goal": "Limit scrolling"
+    }
+    response = client.post("/api/onboard", json=payload)
+    assert response.status_code == 422
+
+    payload["motivation_level"] = 11  # Invalid: above 10
+    response = client.post("/api/onboard", json=payload)
+    assert response.status_code == 422
+
+
+def test_onboard_invalid_hours_range():
+    """
+    Verifies that hours lost per occurrence must be between 0 and 24.
+    """
+    payload = {
+        "habit_type": "Smoking",
+        "frequency_per_week": 10,
+        "cost_per_occurrence": 5.0,
+        "hours_per_occurrence": 25.0,  # Invalid: > 24 hours in a day
+        "triggers": ["Stress"],
+        "motivation_level": 8,
+        "recovery_goal": "Stop smoking"
+    }
+    response = client.post("/api/onboard", json=payload)
+    assert response.status_code == 422
+
+    payload["hours_per_occurrence"] = -1.0  # Invalid: negative hours
+    response = client.post("/api/onboard", json=payload)
+    assert response.status_code == 422
+
+
+def test_log_activity_invalid_craving():
+    """
+    Verifies that craving intensity must be between 1 and 10 in log activity.
+    """
+    payload = {
+        "habit_type": "Sugar",
+        "is_slip": False,
+        "details": "Felt craving but drank water.",
+        "streak_count": 2,
+        "craving_intensity": 11  # Invalid: > 10
+    }
+    response = client.post("/api/log-activity", json=payload)
+    assert response.status_code == 422
+
+    payload["craving_intensity"] = 0  # Invalid: < 1
+    response = client.post("/api/log-activity", json=payload)
+    assert response.status_code == 422
+
+
+def test_urge_surf_invalid_craving():
+    """
+    Verifies that craving intensity must be between 1 and 10 in urge surf requests.
+    """
+    payload = {
+        "habit_type": "Sugar",
+        "trigger_context": "Bored",
+        "craving_intensity": 15  # Invalid: > 10
+    }
+    response = client.post("/api/urge-surf", json=payload)
+    assert response.status_code == 422

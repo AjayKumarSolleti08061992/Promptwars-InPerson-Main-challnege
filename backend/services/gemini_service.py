@@ -10,7 +10,6 @@ import json
 from typing import Optional
 from google import genai
 from google.genai import types
-from google.genai.errors import APIError
 
 from backend.schemas import (
     OnboardingRequest,
@@ -20,8 +19,7 @@ from backend.schemas import (
     LogActivityRequest,
     LogActivityResponse,
     UrgeSurfRequest,
-    UrgeSurfResponse,
-    ChatMessage
+    UrgeSurfResponse
 )
 
 
