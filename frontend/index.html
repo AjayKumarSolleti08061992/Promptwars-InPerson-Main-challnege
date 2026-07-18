@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindShield AI | Personalized Habit Recovery & Coaching</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&family=Dosis:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Skip to content link for Screen Readers -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <header class="app-sidebar">
+            <div class="brand">
+                <div class="brand-logo" aria-hidden="true">🛡️</div>
+                <h1 class="brand-title">MindShield <span class="accent-text">AI</span></h1>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Main Navigation">
+                <button class="nav-btn active" id="tab-onboarding" data-target="panel-onboard" aria-selected="true" role="tab">
+                    <span class="btn-icon" aria-hidden="true">📋</span> Onboarding
+                </button>
+                <button class="nav-btn" id="tab-dashboard" data-target="panel-dash" aria-selected="false" role="tab" disabled>
+                    <span class="btn-icon" aria-hidden="true">📊</span> Dashboard
+                </button>
+                <button class="nav-btn" id="tab-chat" data-target="panel-chatbot" aria-selected="false" role="tab" disabled>
+                    <span class="btn-icon" aria-hidden="true">💬</span> CBT Coach
+                </button>
+                <button class="nav-btn emergency-btn" id="tab-emergency" data-target="panel-urge" aria-selected="false" role="tab">
+                    <span class="btn-icon" aria-hidden="true">🌊</span> Urge Surf
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <!-- Theme/Accessibility Controls -->
+                <button id="toggle-high-contrast" class="action-btn-secondary" aria-label="Toggle High Contrast Mode">
+                    🌓 High Contrast
+                </button>
+                <button id="open-settings" class="action-btn-secondary" aria-label="Open App Settings">
+                    ⚙️ Settings
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content" class="app-content" tabindex="-1">
+            <!-- Alert Banner Container for global nudges/notifications -->
+            <div id="alert-banner" class="alert-banner hidden" role="alert" aria-live="assertive"></div>
+
+            <!-- Panel 1: Onboarding Assessment -->
+            <section id="panel-onboard" class="content-panel active" aria-labelledby="onboarding-title" role="tabpanel">
+                <div class="panel-header">
+                    <h2 id="onboarding-title" class="panel-title">Habit Assessment & Blueprint</h2>
+                    <p class="panel-subtitle">Answer a few questions. Our cognitive behavior model will map out your triggers and construct a personalized recovery plan.</p>
+                </div>
+
+                <div class="panel-card shadow-premium border-glow">
+                    <form id="form-onboard" class="onboard-form">
+                        <div class="form-row flex-row">
+                            <div class="form-group flex-1">
+                                <label for="onboard-habit">Select target habit / addiction <span class="required">*</span></label>
+                                <select id="onboard-habit" required class="form-input">
+                                    <option value="" disabled selected>-- Choose a habit --</option>
+                                    <option value="Screen Time">Excessive Screen Time / Social Media Scrolling</option>
+                                    <option value="Smoking">Smoking / Vaping / Nicotine Addiction</option>
+                                    <option value="Sugar">Refined Sugars / Junk Food Consumption</option>
+                                    <option value="Procrastination">Chronic Procrastination / Work Avoidance</option>
+                                    <option value="Impulse Shopping">Impulse Shopping / Online Retail Spends</option>
+                                </select>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label for="onboard-goal">Your ultimate recovery target <span class="required">*</span></label>
+                                <input type="text" id="onboard-goal" placeholder="e.g., Reduce screen time to 1 hour daily, quit smoking completely" required class="form-input">
+                            </div>
+                        </div>
+
+                        <div class="form-row flex-row">
+                            <div class="form-group flex-1">
+                                <label for="onboard-frequency">Weekly frequency <span class="required">*</span></label>
+                                <div class="input-info-container">
+                                    <input type="number" id="onboard-frequency" min="1" max="500" placeholder="e.g., 14" required class="form-input">
+                                    <span class="input-postfix">times/week</span>
+                                </div>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label for="onboard-cost">Cost per occurrence (Estimate)</label>
+                                <div class="input-info-container">
+                                    <span class="input-prefix">$</span>
+                                    <input type="number" id="onboard-cost" min="0" step="0.01" value="0" class="form-input">
+                                </div>
+                            </div>
+                            <div class="form-group flex-1">
+                                <label for="onboard-hours">Time lost per occurrence (Estimate)</label>
+                                <div class="input-info-container">
+                                    <input type="number" id="onboard-hours" min="0" max="24" step="0.1" value="0" class="form-input">
+                                    <span class="input-postfix">hours</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <fieldset class="checkbox-fieldset">
+                                <legend>Identify your primary triggers <span class="required">*</span></legend>
+                                <div class="checkbox-grid">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="triggers" value="Stress"> <span>Stress & Anxiety</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="triggers" value="Boredom"> <span>Boredom & Inertia</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="triggers" value="Social settings"> <span>Social settings / Peer pressure</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="triggers" value="Morning reflex"> <span>Waking up / Morning reflex</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="triggers" value="Fatigue"> <span>Fatigue / Late night escape</span>
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" name="triggers" value="Emotional spikes"> <span>Anger / Frustration</span>
+                                    </label>
+                                </div>
+                            </fieldset>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="onboard-motivation">Current Motivation Scale (1 to 10): <span id="motivation-value" class="slider-val">7</span></label>
+                            <input type="range" id="onboard-motivation" min="1" max="10" value="7" class="form-slider">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary" id="btn-submit-onboard">
+                                Generate Recovery Blueprint <span class="loader-spinner hidden" id="onboard-spinner"></span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Onboarding Output Analysis (appears dynamically) -->
+                <div id="onboard-output" class="onboard-output-area hidden">
+                    <div class="grid-2">
+                        <div class="panel-card border-glow animate-fade-in">
+                            <h3>🤖 Cognitive Assessment</h3>
+                            <p id="output-analysis-text" class="card-body-text"></p>
+                            <div class="savings-banner flex-row gap-4">
+                                <div class="savings-card flex-1">
+                                    <span class="savings-num" id="reclaimed-hours-val">0</span>
+                                    <span class="savings-label">Weekly Hours Reclaimed</span>
+                                </div>
+                                <div class="savings-card flex-1">
+                                    <span class="savings-num" id="reclaimed-money-val">$0</span>
+                                    <span class="savings-label">Weekly Money Reclaimed</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="panel-card border-glow animate-fade-in">
+                            <h3>🎯 Action Plan & Milestones</h3>
+                            <div class="milestones-list" id="output-milestones">
+                                <!-- Generated milestones lists here -->
+                            </div>
+                            <div class="microsteps-box">
+                                <h4>📅 Daily Micro-steps:</h4>
+                                <ul class="microsteps-list" id="output-microsteps">
+                                    <!-- Checked microsteps here -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions mt-6">
+                        <button type="button" class="btn-primary btn-success-glow" id="btn-proceed-dash">
+                            Activate Recovery Dashboard & Coach 🚀
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel 2: Recovery Dashboard -->
+            <section id="panel-dash" class="content-panel" aria-labelledby="dashboard-title" role="tabpanel">
+                <div class="panel-header flex-row flex-between flex-wrap gap-4">
+                    <div>
+                        <h2 id="dashboard-title" class="panel-title">Habit Control Center</h2>
+                        <p class="panel-subtitle" id="dash-habit-display">Selected Habit: <span class="accent-text highlight-pill" id="dash-habit-name">None</span></p>
+                    </div>
+                    <div class="flex-row gap-2">
+                        <button class="btn-success" id="btn-log-success" aria-label="Log success in resisting craving">🛡️ Resisted Urge</button>
+                        <button class="btn-danger" id="btn-log-slip" aria-label="Log habit slip-up">⚠️ Log Slip</button>
+                    </div>
+                </div>
+
+                <!-- Dashboard Grid -->
+                <div class="grid-3 mt-4">
+                    <!-- Streak tracker -->
+                    <div class="panel-card metric-card text-center relative overflow-hidden">
+                        <div class="streak-glow-bg"></div>
+                        <h3>Clean Streak</h3>
+                        <div class="circle-chart-container">
+                            <svg viewBox="0 0 36 36" class="circular-chart primary">
+                                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                <path class="circle" id="streak-circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            </svg>
+                            <div class="circle-text">
+                                <span class="streak-days" id="dash-streak-days">0</span>
+                                <span class="streak-label">DAYS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Statistics Reclaimed -->
+                    <div class="panel-card flex-column flex-between">
+                        <h3>Reclaimed Resources</h3>
+                        <div class="stat-row">
+                            <span class="stat-lbl">⏱️ Cumulative Time Saved:</span>
+                            <strong class="stat-val accent-text" id="cumulative-hours">0.0 hours</strong>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-lbl">💸 Financial Savings:</span>
+                            <strong class="stat-val accent-text" id="cumulative-money">$0.00</strong>
+                        </div>
+                        <div class="divider"></div>
+                        <div class="health-change-box">
+                            <span class="health-lbl">🧬 Physiological Adaptations:</span>
+                            <p id="dash-health-idx" class="health-val">Starving triggers. Complete steps to trigger neurological resensitization.</p>
+                        </div>
+                    </div>
+
+                    <!-- Active Micro-steps Checklist -->
+                    <div class="panel-card flex-column">
+                        <h3>Today's Focus Tasks</h3>
+                        <p class="card-subtitle">Tick off daily steps generated by MindShield AI to keep your streak alive:</p>
+                        <form id="microsteps-checklist" class="microsteps-checkboxes flex-grow">
+                            <!-- Populated check list -->
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Custom Dashboard Chart -->
+                <div class="grid-1 mt-6">
+                    <div class="panel-card shadow-premium">
+                        <div class="flex-row flex-between flex-wrap gap-2">
+                            <h3>📈 Craving Logging History</h3>
+                            <div class="chart-legend flex-row gap-4">
+                                <span class="legend-item"><span class="legend-color success-bg"></span> Successes</span>
+                                <span class="legend-item"><span class="legend-color danger-bg"></span> Slips</span>
+                            </div>
+                        </div>
+                        <div class="chart-canvas-container mt-4">
+                            <!-- Highly optimized canvas for accessibility & lightweight display -->
+                            <canvas id="craving-chart" width="800" height="240" aria-label="Line graph displaying logging streak success vs slips over time." role="img">
+                                Your browser does not support HTML5 canvas representation.
+                            </canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Logging Modal Overlay (Hidden by default) -->
+                <div id="modal-log" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-log-title">
+                    <div class="modal-card border-glow animate-slide-up">
+                        <button class="modal-close" id="btn-close-log-modal" aria-label="Close modal">×</button>
+                        <h3 id="modal-log-title">Log Recovery Record</h3>
+                        <form id="form-log-activity">
+                            <input type="hidden" id="log-type-is-slip" value="false">
+                            
+                            <div class="form-group">
+                                <label for="log-craving-intensity">Craving Intensity Scale (1-10): <span id="log-craving-val" class="slider-val">5</span></label>
+                                <input type="range" id="log-craving-intensity" min="1" max="10" value="5" class="form-slider">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="log-details" id="log-details-lbl">Context details / triggers experienced</label>
+                                <textarea id="log-details" class="form-input form-textarea" placeholder="e.g. Felt stressed at work, resisted by talking to a colleague..."></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary" id="btn-submit-log">
+                                    Commit Log Entry <span class="loader-spinner hidden" id="log-spinner"></span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Log Nudge Feedback Overlay (Hidden by default) -->
+                <div id="modal-nudge" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-nudge-title">
+                    <div class="modal-card border-glow nudge-feedback-card animate-slide-up text-center">
+                        <button class="modal-close" id="btn-close-nudge-modal" aria-label="Close modal">×</button>
+                        <div class="nudge-icon" id="nudge-icon-display">🛡️</div>
+                        <h3 id="modal-nudge-title" class="accent-text">AI Coach Feedback</h3>
+                        <div class="divider"></div>
+                        <p id="nudge-body" class="nudge-text"></p>
+                        <div class="divider"></div>
+                        <div class="health-change-box text-left">
+                            <strong>🧬 Neuro-Recovery Update:</strong>
+                            <p id="nudge-health-text" class="card-body-text mt-1"></p>
+                        </div>
+                        <button type="button" class="btn-primary mt-4" id="btn-nudge-confirm">Continue Recovery</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panel 3: CBT Chatbot Panel -->
+            <section id="panel-chatbot" class="content-panel" aria-labelledby="chatbot-title" role="tabpanel">
+                <div class="panel-header">
+                    <h2 id="chatbot-title" class="panel-title">CBT Coach Session</h2>
+                    <p class="panel-subtitle">Discuss your triggers and urges. The coach helps reframe negative thoughts using Cognitive Behavioral Therapy principles.</p>
+                </div>
+
+                <div class="chat-container border-glow">
+                    <!-- Cognitive Distortion Alert Banner (Dynamic) -->
+                    <div id="distortion-alert" class="distortion-alert-banner hidden" role="alert" aria-live="polite">
+                        <div class="alert-icon">💡</div>
+                        <div class="alert-details">
+                            <strong id="distortion-title">Cognitive Distortion Found</strong>
+                            <p id="distortion-explanation"></p>
+                            <p class="reframed-p">👉 <strong>Cognitive Reframing:</strong> <span id="distortion-reframed"></span></p>
+                        </div>
+                        <button class="alert-close" id="btn-close-distortion-alert" aria-label="Dismiss thought alert">×</button>
+                    </div>
+
+                    <!-- Chat Message Area -->
+                    <div class="chat-messages-area" id="chat-messages" role="log" aria-live="polite">
+                        <div class="msg-bubble ai animate-fade-in">
+                            Hello! I am your clinical CBT companion. How have you been feeling with respect to your goals?
+                            If you notice a strong urge, or feel like you are struggling, let me know. We can navigate it step-by-step.
+                        </div>
+                    </div>
+
+                    <!-- Micro Action Suggestion Strip -->
+                    <div id="micro-action-strip" class="micro-action-strip hidden animate-fade-in">
+                        <span class="strip-lbl">🎯 Suggested 2-min distraction:</span>
+                        <span class="strip-action-text" id="strip-action-val">Take a 2 minute breathing break.</span>
+                        <button class="btn-action-execute" id="btn-chat-execute-action" aria-label="Execute suggestion">Done</button>
+                    </div>
+
+                    <!-- Chat Input Controls -->
+                    <form id="chat-input-form" class="chat-input-bar">
+                        <label for="chat-message-input" class="sr-only">Type your message to your recovery coach</label>
+                        <input type="text" id="chat-message-input" class="form-input flex-grow" placeholder="Talk to the CBT coach about your urge, stress, or slips..." required autocomplete="off">
+                        <button type="submit" class="btn-primary chat-submit" id="btn-send-message" aria-label="Send message">
+                            Send
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Panel 4: Urge Surfing & Grounding Panel -->
+            <section id="panel-urge" class="content-panel" aria-labelledby="urge-title" role="tabpanel">
+                <div class="panel-header">
+                    <h2 id="urge-title" class="panel-title">🌊 Urge Surfing Emergency</h2>
+                    <p class="panel-subtitle">Cravings usually peak in intensity between 3 to 5 minutes, then fade like waves. Use this panel to breathe and ground your focus.</p>
+                </div>
+
+                <div class="grid-2">
+                    <!-- Grounding Breathing Guide -->
+                    <div class="panel-card border-glow text-center flex-column flex-center min-h-400 overflow-hidden relative">
+                        <div class="wave-background"></div>
+                        <h3>Deep Grounding Breathing</h3>
+                        <p class="card-subtitle">Synchronize your respiration with the expanding ring below:</p>
+                        
+                        <div class="breathing-ring-outer mt-6">
+                            <div class="breathing-ring" id="breathing-circle" data-phase="inhale"></div>
+                            <div class="breathing-text" id="breathing-text-display">Inhale</div>
+                        </div>
+
+                        <div class="timer-display mt-6" aria-live="polite">
+                            ⏳ Remaining: <strong id="surf-timer-display">120s</strong>
+                        </div>
+                    </div>
+
+                    <!-- Guided Cognitive Steps -->
+                    <div class="panel-card border-glow flex-column">
+                        <h3>Cognitive Grounding Guidance</h3>
+                        <div class="form-group flex-row gap-2 mt-2">
+                            <label for="urge-trigger-ctx" class="sr-only">Trigger context description</label>
+                            <input type="text" id="urge-trigger-ctx" class="form-input flex-grow" placeholder="Context (e.g. Stressed at work, evening boredom)...">
+                            <button type="button" class="btn-danger" id="btn-generate-surfing">
+                                Customize Steps
+                            </button>
+                        </div>
+                        
+                        <div class="divider"></div>
+                        
+                        <div class="mindfulness-steps flex-grow" id="surf-steps-container">
+                            <h4 id="surf-technique-name">Somatic Wave Surfing</h4>
+                            <ol class="grounding-list" id="surf-steps-list">
+                                <li>Focus attention on your physical body. Locate where the craving signals feel strongest (e.g. chest tight, throat, hands).</li>
+                                <li>Note that this sensation is simply a temporary firing of neurochemicals. It holds no command power over you.</li>
+                                <li>Observe the breathing circle on the left. Inhale for 4 seconds, hold for 4 seconds, and release for 6 seconds.</li>
+                                <li>Imagine the craving as a wave on the sea. You are a surfer, balanced on top of it, watching it crest, decline, and flatten out.</li>
+                            </ol>
+                        </div>
+
+                        <div class="surf-footer-nudge">
+                            <blockquote class="calming-quote">
+                                "“<span id="surf-affirmation-text">This craving is just a chemical signal, not a command. I am the captain of my actions.</span>”"
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- App Settings Modal -->
+    <div id="modal-settings" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+        <div class="modal-card border-glow animate-slide-up">
+            <button class="modal-close" id="btn-close-settings" aria-label="Close settings">×</button>
+            <h3 id="settings-title">⚙️ App Configuration</h3>
+            <div class="divider"></div>
+            
+            <div class="form-group">
+                <label for="settings-gemini-key">Google Gemini API Key (Stored locally in session browser)</label>
+                <input type="password" id="settings-gemini-key" class="form-input" placeholder="AI-XXXXXX... (Leave empty to use Sandbox Mock generation)">
+                <p class="form-help-text">If provided, requests are handled by gemini-2.5-flash. Otherwise, safe, procedural clinical fallback mocks are generated.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="settings-text-size">Visual Scale (Text Size)</label>
+                <select id="settings-text-size" class="form-input">
+                    <option value="normal">Default size</option>
+                    <option value="large">Large Text</option>
+                    <option value="extra-large">Extra Large Text</option>
+                </select>
+            </div>
+
+            <div class="divider"></div>
+            <div class="form-actions">
+                <button type="button" class="btn-primary" id="btn-save-settings">Save Configurations</button>
+                <button type="button" class="btn-danger" id="btn-reset-recovery" style="margin-left: auto;">Reset All Recovery Logs</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Application Logic Script -->
+    <script src="app.js"></script>
+</body>
+</html>
